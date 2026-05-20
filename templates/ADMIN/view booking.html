@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body><form action="" method="post">
+<table width="328" border="1">
+  <tr>
+    <td colspan="7">Shop 
+      <label>
+      <select name="select">
+      </select>
+      <input type="submit" name="Submit" value="Go" />
+    </label></td>
+  </tr>
+  <tr>
+    <td width="33">S/No</td>
+    <td width="45">Service</td>
+    <td width="29">User</td>
+    <td width="33">Date </td>
+    <td width="37">Cloth Type </td>
+    <td width="49">Request</td>
+    <td width="56">Status</td>
+  </tr>
+
+    {% for i in val %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ i.SERVICE }}&nbsp;</td>
+    <td>{{ i.USER }}&nbsp;</td>
+    <td>{{ i.date }}&nbsp;</td>
+    <td>&nbsp;{{ i.CLOTH_TYPE }}</td>
+    <td>&nbsp;{{ i.request }}</td>
+    <td>&nbsp;{{ i.status }}</td>
+  </tr>
+     {% endfor %}
+</table>
+</form>
+</body>
+</html>

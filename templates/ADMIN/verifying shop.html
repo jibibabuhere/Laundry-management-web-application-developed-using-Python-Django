@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="">
+  <table width="298" border="1">
+    <tr>
+	
+      <td colspan="6"><label>
+      
+        Shop:
+        <input type="text" name="textfield" />
+        <input type="submit" name="Submit" value="search" />
+      </label></td>
+    </tr>
+    <tr>
+      <td width="8">S/No</td>
+      <td width="14">Shop</td>
+      <td width="14">Address</td>
+      <td width="14">Phone</td>
+      <td width="14">Email</td>
+      <td width="194">&nbsp;</td>
+    </tr>
+              {% for i in val %}
+
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>&nbsp;{{ i.name }}</td>
+      <td>&nbsp;{{ i.place }},{{ i.post }},{{ i.pin }}</td>
+        <td>{{ i.phone }}</td>
+         <td>{{ i.email }}</td>
+        <td><img src="{{ i.photo.url }}" width="100px" height="100px"/> </td>
+      <td><p><a href="#">Accept</a></p>
+      <p><a href="#">Reject</a></p></td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+</html>
